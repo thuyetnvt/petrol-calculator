@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Xăng – Tính Chi Phí Đổ Xăng Xe Máy Việt Nam</title>
+  <meta name="description" content="Công cụ tính chi phí đổ xăng xe máy với giá xăng cập nhật, mô phỏng bơm xăng chân thực và dự báo quãng đường." />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__logo">
+        <span class="header__icon">⛽</span>
+        <h1 class="header__title">TRẠM XĂNG</h1>
+      </div>
+      <p class="header__subtitle">Tính chi phí đổ xăng xe máy • Việt Nam</p>
+      <div class="header__price-badge" id="priceBadge">
+        <span class="badge__dot"></span>
+        <span id="priceUpdateText">Giá cập nhật: --</span>
+      </div>
+    </header>
+
+    <!-- STEP 1: CHỌN XE & XĂNG -->
+    <section class="card step-card" id="step1">
+      <div class="step-label">
+        <span class="step-number">01</span>
+        <span class="step-text">CHỌN XE & LOẠI XĂNG</span>
+      </div>
+
+      <!-- Brand Filter -->
+      <div class="brand-filter" id="brandFilter">
+        <button class="brand-btn active" data-brand="all">Tất cả</button>
+        <button class="brand-btn" data-brand="Honda">Honda</button>
+        <button class="brand-btn" data-brand="Yamaha">Yamaha</button>
+        <button class="brand-btn" data-brand="SYM">SYM</button>
+        <button class="brand-btn" data-brand="Suzuki">Suzuki</button>
+      </div>
+
+      <!-- Motorcycle Grid -->
+      <div class="moto-grid" id="motoGrid">
+        <!-- JS sẽ render -->
+      </div>
+
+      <!-- Fuel Type Toggle -->
+      <div class="fuel-toggle" id="fuelToggle">
+        <span class="fuel-toggle__label">LOẠI XĂNG:</span>
+        <div class="fuel-toggle__buttons">
+          <button class="fuel-btn" data-fuel="E5 RON 92" id="btnE5">
+            <span class="fuel-btn__name">E5 RON 92</span>
+            <span class="fuel-btn__price" id="priceE5">--</span>
+          </button>
+          <button class="fuel-btn active" data-fuel="RON 95-III" id="btnRON95">
+            <span class="fuel-btn__name">RON 95-III</span>
+            <span class="fuel-btn__price" id="priceRON95">--</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: THÔNG SỐ & CHI PHÍ -->
+    <section class="card info-card" id="step2">
+      <div class="step-label">
+        <span class="step-number">02</span>
+        <span class="step-text">THÔNG SỐ & CHI PHÍ</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-item__label">XE ĐÃ CHỌN</span>
+          <span class="info-item__value" id="selectedBikeName">--</span>
+        </div>
+        <div class="info-item">
+          <span class="info-item__label">PHÂN KHÚC</span>
+          <span class="info-item__value" id="selectedBikeType">--</span>
+        </div>
+        <div class="info-item">
+          <span class="info-item__label">DUNG TÍCH BÌNH XĂNG</span>
+          <span class="info-item__value led-value" id="tankCapacity">-- <small>LÍT</small></span>
+        </div>
+        <div class="info-item">
+          <span class="info-item__label">GIÁ XĂNG HIỆN TẠI</span>
+          <span class="info-item__value led-value" id="currentFuelPrice">-- <small>đ/LÍT</small></span>
+        </div>
+      </div>
+
+      <div class="total-cost-box" id="totalCostBox">
+        <span class="total-cost__label">TỔNG CHI PHÍ KHI ĐỔ ĐẦY</span>
+        <span class="total-cost__value led-value" id="totalCost">--</span>
+        <span class="total-cost__unit">VNĐ</span>
+      </div>
+    </section>
+
+    <!-- STEP 3: BƠM XĂNG -->
+    <section class="card pump-card" id="step3">
+      <div class="step-label">
+        <span class="step-number">03</span>
+        <span class="step-text">MÔ PHỎNG BƠM XĂNG</span>
+      </div>
+
+      <div class="pump-area">
+        <!-- Fuel Tank Visual -->
+        <div class="tank-visual">
+          <div class="tank-container">
+            <div class="tank-body">
+              <div class="tank-liquid" id="tankLiquid"></div>
+              <div class="tank-level-marks">
+                <span>F</span>
+                <span>¾</span>
+                <span>½</span>
+                <span>¼</span>
+                <span>E</span>
+              </div>
+            </div>
+            <div class="tank-cap">
+              <div class="tank-nozzle" id="tankNozzle">
+                <div class="nozzle-drop" id="nozzleDrop"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tank-percent" id="tankPercent">0%</div>
+        </div>
+
+        <!-- LED Display -->
+        <div class="led-display">
+          <div class="led-row">
+            <span class="led-label">SỐ LÍT</span>
+            <span class="led-number" id="ledLiters">0.00</span>
+            <span class="led-unit">L</span>
+          </div>
+          <div class="led-divider"></div>
+          <div class="led-row">
+            <span class="led-label">SỐ TIỀN</span>
+            <span class="led-number" id="ledMoney">0</span>
+            <span class="led-unit">đ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-bar__fill" id="progressFill"></div>
+          <div class="progress-bar__glow" id="progressGlow"></div>
+        </div>
+      </div>
+
+      <!-- Pump Button -->
+      <button class="pump-btn" id="pumpBtn" disabled>
+        <span class="pump-btn__icon">⛽</span>
+        <span class="pump-btn__text" id="pumpBtnText">CHỌN XE TRƯỚC</span>
+      </button>
+
+      <!-- Status -->
+      <div class="pump-status" id="pumpStatus"></div>
+    </section>
+
+    <!-- STEP 4: AI GỢI Ý & QUÃNG ĐƯỜNG -->
+    <section class="card distance-card hidden" id="step4">
+      <div class="step-label">
+        <span class="step-number">04</span>
+        <span class="step-text">AI GỢI Ý HÀNH TRÌNH ✨</span>
+      </div>
+
+      <div class="ai-container">
+        <div class="ai-avatar">
+          <div class="ai-icon">🤖</div>
+          <div class="ai-pulse"></div>
+        </div>
+        <div class="ai-message-box">
+          <div class="ai-typing-indicator hidden" id="aiTyping">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="ai-result-content hidden" id="aiResult"></div>
+        </div>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">
+        <span>🔄</span> ĐỔ LẠI XE KHÁC
+      </button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>⛽ Trạm Xăng &copy; 2026 • Giá xăng tham khảo từ Petrolimex</p>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
